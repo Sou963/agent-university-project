@@ -1,53 +1,46 @@
 {
-  "name": "frontend",
-  "version": "0.1.0",
+  "name": "ai-chatbot-frontend",
+  "version": "1.0.0",
   "private": true,
-  "dependencies": {
-    "@testing-library/dom": "^10.4.2",
-    "@testing-library/jest-dom": "^6.9.1",
-    "@testing-library/react": "^16.3.3",
-    "@testing-library/user-event": "^13.5.0",
-    "axios": "^1.21.1",
-    "date-fns": "^4.4.0",
-    "lucide-react": "^1.84.0",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "react-markdown": "^10.1.0",
-    "react-router-dom": "^6.30.6",
-    "react-scripts": "5.0.1",
-    "react-syntax-highlighter": "^16.1.2",
-    "recharts": "^3.11.3",
-    "remark-gfm": "^4.0.1",
-    "web-vitals": "^2.1.4",
-    "zustand": "^5.1.0"
+  "description": "Modern AI chatbot frontend — React + Parcel + Tailwind CSS v4",
+  "source": "src/index.html",
+  "alias": {
+    "devlop": "./node_modules/devlop/lib/default.js",
+    "refractor/core": "./node_modules/refractor/lib/core.js",
+    "refractor/all": "./node_modules/refractor/lib/all.js"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "start": "parcel src/index.html --port 1234",
+    "dev": "parcel src/index.html --port 1234",
+    "build": "parcel build src/index.html --dist-dir dist",
+    "preview": "node scripts/serve.js"
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "dependencies": {
+    "@hookform/resolvers": "^7.0.9",
+    "axios": "^1.8.4",
+    "clsx": "^2.1.1",
+    "date-fns": "^4.4.0",
+    "lucide-react": "^0.487.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-dropzone": "^14.3.8",
+    "react-hook-form": "^7.92.0",
+    "react-markdown": "^10.1.0",
+    "react-router-dom": "^6.30.1",
+    "react-syntax-highlighter": "^16.1.2",
+    "recharts": "^3.11.2",
+    "remark-gfm": "^4.0.1",
+    "socket.io-client": "^4.8.4",
+    "sonner": "^2.0.3",
+    "zod": "^4.6.7",
+    "zustand": "^5.0.3"
   },
   "devDependencies": {
-    "autoprefixer": "^10.7.1",
-    "postcss": "^8.5.34",
-    "tailwindcss": "^3.4.19"
+    "@tailwindcss/postcss": "^4.1.4",
+    "@tailwindcss/typography": "^0.5.16",
+    "parcel": "2.16.4",
+    "postcss": "^8.5.3",
+    "svgo": "^3.3.5",
+    "tailwindcss": "^4.1.4"
   }
 }
