@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
+import * as z from "zod";
 import { Save, Settings2, ShieldAlert } from "lucide-react";
 import { toast } from "sonner";
 import PageHeader from "../../components/common/PageHeader";

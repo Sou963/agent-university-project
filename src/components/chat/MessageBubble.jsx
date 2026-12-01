@@ -13,6 +13,7 @@ export default function MessageBubble({
   onDelete,
 }) {
   const isUser = message.role === "user";
+  const sources = Array.isArray(message.sources) ? message.sources : [];
 
   if (isUser) {
     return (
@@ -72,6 +73,43 @@ export default function MessageBubble({
             <span className="ml-0.5 inline-block h-3.5 w-0.5 animate-pulse bg-accent align-middle" />
           )}
         </div>
+
+        {sources.length > 0 && !message.streaming && (
+          <div className="mt-3 rounded-xl border border-line bg-surface/60 px-3 py-2">
+            <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-muted">
+              Sources
+            </p>
+            <ul className="space-y-1">
+              {sources.map((source, index) => {
+                const title =
+                  source.title || source.documentName || "University source";
+                const url = /^https?:\/\//i.test(source.url || "")
+                  ? source.url
+                  : null;
+                return (
+                  <li
+                    key={`${source.documentId || source.type || title}-${index}`}
+                    className="text-[11px] text-muted"
+                  >
+                    {url ? (
+                      <a
+                        href={url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-accent hover:underline"
+                      >
+                        {title}
+                      </a>
+                    ) : (
+                      <span>{title}</span>
+                    )}
+                    {source.page ? ` · page ${source.page}` : ""}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
 
         {!message.streaming && (
           <MessageActions

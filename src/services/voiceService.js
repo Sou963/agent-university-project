@@ -4,7 +4,7 @@ import { mockResponse } from "./mockData";
 import { sleep, uid } from "../utils/helpers";
 
 export const voiceService = {
-  /** The backend owns the Gemini Live / provider connection and credentials. */
+  /** The backend owns the AI provider connection and credentials. */
   async createSession({ language = "en", model } = {}) {
     if (USE_MOCK_DATA) {
       return mockResponse({ sessionId: uid("voice"), language, model, demo: true }, 200);

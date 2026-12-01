@@ -35,7 +35,15 @@ export const useChatStore = create((set, get) => ({
   loadModels: async () => {
     try {
       const models = await chatService.getModels();
-      set({ models: models.filter((model) => model.enabled !== false) });
+      const availableModels = models.filter((model) => model.enabled !== false);
+      set((state) => ({
+        models: availableModels,
+        selectedModel: availableModels.some(
+          (model) => model.id === state.selectedModel
+        )
+          ? state.selectedModel
+          : availableModels[0]?.id || state.selectedModel,
+      }));
     } catch {
       // Keep the built-in catalogue when models cannot be fetched.
     }
@@ -187,8 +195,18 @@ export const useChatStore = create((set, get) => ({
     try {
       if (useSettingsStore.getState().streamResponses) {
         try {
-          await chatService.streamMessage(payload, appendToken);
-        } catch {
+          const streamResult = await chatService.streamMessage(payload, appendToken);
+          if (Array.isArray(streamResult?.sources)) {
+            set((state) => ({
+              messages: state.messages.map((message) =>
+                message.id === assistantId
+                  ? { ...message, sources: streamResult.sources }
+                  : message
+              ),
+            }));
+          }
+        } catch (error) {
+          if (error?.isStreamError) throw error;
           // Backend may not support streaming — fall back to a normal request.
           set((state) => ({
             isStreaming: false,

@@ -28,10 +28,6 @@ export const useAuthStore = create((set, get) => ({
   },
 
   bootstrap: async () => {
-    if (!storage.getToken()) {
-      set({ isBootstrapping: false });
-      return;
-    }
     set({ isBootstrapping: true });
     try {
       const user = await authService.me();

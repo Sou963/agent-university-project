@@ -60,12 +60,14 @@ export const ENDPOINTS = {
     analytics: "/admin/analytics",
     documents: "/admin/documents",
     document: (id) => `/admin/documents/${id}`,
+    knowledge: "/admin/knowledge",
   },
 };
 
 const api = axios.create({
   baseURL: API_BASE_URL,
   timeout: 30000,
+  withCredentials: true,
   headers: { "Content-Type": "application/json" },
 });
 
@@ -125,6 +127,7 @@ export async function uploadFile(url, file, onProgress, fieldName = "file") {
 export async function streamChat(payload, onToken, signal) {
   const response = await fetch(`${API_BASE_URL}${ENDPOINTS.chat.stream}`, {
     method: "POST",
+    credentials: "include",
     headers: {
       "Content-Type": "application/json",
       Authorization: storage.getToken() ? `Bearer ${storage.getToken()}` : "",
@@ -142,6 +145,7 @@ export async function streamChat(payload, onToken, signal) {
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
   let buffer = "";
+  const result = { sources: [] };
 
   while (true) {
     const { done, value } = await reader.read();
@@ -155,23 +159,33 @@ export async function streamChat(payload, onToken, signal) {
       const trimmed = line.trim();
       if (!trimmed) continue;
       const raw = trimmed.startsWith("data:") ? trimmed.slice(5).trim() : trimmed;
-      if (raw === "[DONE]") return;
+      if (raw === "[DONE]") return result;
+
+      let parsed;
       try {
-        const parsed = JSON.parse(raw);
-        const token =
-          parsed.token ??
-          parsed.delta ??
-          parsed.content ??
-          parsed.choices?.[0]?.delta?.content ??
-          "";
-        if (token) onToken(String(token));
+        parsed = JSON.parse(raw);
       } catch {
-        // Plain-text streams arrive as raw chunks.
         onToken(raw);
+        continue;
       }
+
+      if (parsed.error) {
+        const error = new Error(parsed.error);
+        error.isStreamError = true;
+        throw error;
+      }
+      if (Array.isArray(parsed.sources)) result.sources = parsed.sources;
+      const token =
+        parsed.token ??
+        parsed.delta ??
+        parsed.content ??
+        parsed.choices?.[0]?.delta?.content ??
+        "";
+      if (token) onToken(String(token));
     }
   }
   if (buffer.trim()) onToken(buffer.trim());
+  return result;
 }
 
 export function createSocket() {

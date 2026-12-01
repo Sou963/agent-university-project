@@ -61,6 +61,28 @@ export const adminService = {
     return request("get", ENDPOINTS.admin.documents);
   },
 
+  async createKnowledge(payload) {
+    if (USE_MOCK_DATA) {
+      const document = {
+        id: `knowledge-${Date.now()}`,
+        name: payload.title,
+        size: new Blob([payload.content]).size,
+        type: "text/plain",
+        status: "ready",
+        pages: null,
+        chunks: Math.max(1, Math.ceil(payload.content.length / 900)),
+        uploadedAt: new Date().toISOString(),
+        ownerName: "University",
+        ownerEmail: "",
+        source: "university",
+        sourceUrl: payload.sourceUrl || "",
+      };
+      adminDocuments = [document, ...adminDocuments];
+      return mockResponse(document, 180);
+    }
+    return request("post", ENDPOINTS.admin.knowledge, { data: payload });
+  },
+
   async deleteDocument(id) {
     if (USE_MOCK_DATA) {
       adminDocuments = adminDocuments.filter((document) => document.id !== id);

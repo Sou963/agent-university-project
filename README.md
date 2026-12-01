@@ -7,7 +7,7 @@ No Next.js, Vite, TypeScript, Firebase/Supabase or n8n is used. All AI provider 
 ## Features
 
 - ChatGPT-style chat: streaming replies, markdown, code highlighting, tables, copy/regenerate, auto-scroll
-- Multiple models (Gemini / OpenAI / future providers) selected from the chat header
+- Multiple models (Groq / OpenAI / future providers) selected from the chat header
 - Custom personality and response style settings saved through the backend
 - Memory management: add/edit/delete/toggle/search, categories, AI suggestions with approve/reject
 - Voice conversations: microphone capture, live transcription, visualizer, speech playback, language selection
@@ -21,14 +21,14 @@ No Next.js, Vite, TypeScript, Firebase/Supabase or n8n is used. All AI provider 
 
 ```bash
 npm install
-npm start          # http://localhost:1234
+npm start          # http://localhost:3000
 ```
 
 Production build:
 
 ```bash
 npm run build      # output in dist/
-npm run preview    # serve dist/ at http://localhost:1234 with SPA fallback
+npm run preview    # serve dist/ at http://localhost:3000 with SPA fallback
 ```
 
 Parcel 2.14.4 is pinned in `package.json` because newer 2.16 releases emit bare module specifiers without an import map in dev, which breaks `npm start` in the browser.
@@ -47,7 +47,7 @@ cp .env.example .env
 | `PARCEL_USE_MOCK_DATA` | `false` | `true` = labelled demo data, `false` = real backend calls. |
 | `PARCEL_SOCKET_URL` | `http://localhost:5000` | Optional Socket.IO server for realtime events. |
 
-Only non-secret values belong in `.env`. **Never put Gemini/OpenAI keys, database credentials or passwords here.**
+Only non-secret values belong in `.env`. **Never put Groq/OpenAI keys, database credentials or passwords here.**
 
 The app calls the real backend by default. To explore the interface without a backend, set `PARCEL_USE_MOCK_DATA=true`; demo records are marked `demo: true` and should not be mistaken for live data. Set it back to `false` (or remove it) for real API calls.
 
@@ -135,7 +135,7 @@ The model list from `/chat/models` is filtered by `enabled !== false`; the backe
 | POST | `/voice/synthesize` (`{ sessionId, text, language }`) |
 | Socket.IO | optional realtime events (`createSocket()` in `services/api.js`) |
 
-Gemini Live / speech provider credentials must be handled entirely by the backend.
+Speech provider credentials must be handled entirely by the backend.
 
 ### Settings & admin
 | Method | Endpoint |
@@ -164,7 +164,7 @@ Admin data and dashboard/analytics numbers come from the backend — the fronten
 4. Store conversation memory, personality settings and documents server-side; browser storage is used only for the session token and local UI preferences.
 5. Handle PDF/text extraction, chunking, embeddings and retrieval on the backend; the browser only uploads files.
 6. Implement streaming at `POST /chat/stream` (SSE `data: {"token":"..."}` lines or plain text chunks). The client falls back to `POST /chat` automatically if streaming fails.
-7. Own all Gemini/OpenAI/voice credentials and provider connections on the server.
+7. Own all Groq/OpenAI/voice credentials and provider connections on the server.
 8. Restrict uploads by type/size on the server as well (client limit: 15 MB, PDF/TXT/MD/DOCX).
 
 ## Security notes

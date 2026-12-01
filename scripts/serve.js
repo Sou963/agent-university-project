@@ -5,7 +5,7 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.resolve(__dirname, "..", "dist");
-const port = Number(process.env.PORT || 1234);
+const port = Number(process.env.PORT || 3000);
 
 const mime = {
   ".html": "text/html; charset=utf-8",

@@ -35,7 +35,7 @@ export const demoConversations = [
   {
     id: "conv-1",
     title: "Study plan for finals",
-    model: "gemini-2.5-pro",
+    model: "openai/gpt-oss-120b",
     createdAt: minutesAgo(46),
     updatedAt: minutesAgo(4),
     demo: true,
@@ -49,7 +49,7 @@ export const demoConversations = [
       {
         id: "m-2",
         role: "assistant",
-        model: "gemini-2.5-pro",
+        model: "openai/gpt-oss-120b",
         createdAt: minutesAgo(45),
         content:
           "Absolutely! Here is a focused plan you can adapt:\n\n| Week | Focus | Method |\n| --- | --- | --- |\n| 1 | Core concepts | Read notes, summarise each chapter |\n| 2 | Practice | Past papers and active recall |\n| 3 | Review | Spaced repetition and mock exams |\n\nA simple routine that works well:\n\n```js\nconst sessions = 3; // per day\nconst minutesPerSession = 45;\nconst breakMinutes = 10;\n```\n\nWould you like me to tailor this to your subjects?",
@@ -68,7 +68,7 @@ export const demoConversations = [
   {
     id: "conv-3",
     title: "Research: renewable energy",
-    model: "gemini-2.5-flash",
+    model: "openai/gpt-oss-120b",
     createdAt: daysAgo(2),
     updatedAt: daysAgo(1),
     demo: true,
@@ -77,7 +77,7 @@ export const demoConversations = [
   {
     id: "conv-4",
     title: "Email to my supervisor",
-    model: "gemini-2.5-flash",
+    model: "openai/gpt-oss-120b",
     createdAt: daysAgo(4),
     updatedAt: daysAgo(4),
     demo: true,
@@ -95,7 +95,7 @@ export const demoConversations = [
   {
     id: "conv-6",
     title: "Travel itinerary — Lisbon",
-    model: "gemini-2.5-flash",
+    model: "openai/gpt-oss-120b",
     createdAt: daysAgo(21),
     updatedAt: daysAgo(20),
     demo: true,
@@ -213,9 +213,9 @@ export const demoDashboard = {
   activeUsersToday: 64,
   documentsProcessed: 517,
   modelUsage: [
-    { name: "Gemini 2.5 Flash", value: 14200 },
+    { name: "GPT OSS 120B", value: 14200 },
     { name: "GPT-4o", value: 8100 },
-    { name: "Gemini 2.5 Pro", value: 5600 },
+    { name: "GPT OSS 120B", value: 5600 },
     { name: "GPT-4o mini", value: 3380 },
   ],
   recentActivity: [
@@ -256,7 +256,7 @@ export function demoAssistantReply(prompt = "") {
   return `Here is a focused answer to **"${text.slice(0, 90)}${text.length > 90 ? "…" : ""}"**:\n\n1. Start by breaking the problem into small, testable parts.\n2. Tackle the highest-impact part first and validate the result.\n3. Iterate with short feedback loops.\n\n\`\`\`js\nconst nextStep = () => {\n  // Your implementation here\n  return "Done";\n};\n\`\`\`\n\nWant me to go deeper into any of these steps?`;
 }
 
-export function makeDemoConversation(title = "New chat", model = "gemini-2.5-flash") {
+export function makeDemoConversation(title = "New chat", model = "openai/gpt-oss-120b") {
   return {
     id: uid("conv"),
     title,

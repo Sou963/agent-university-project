@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from "react";
-import { FileStack, RefreshCw, Trash2 } from "lucide-react";
+import { FileStack, Plus, RefreshCw, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import PageHeader from "../../components/common/PageHeader";
 import Card from "../../components/common/Card";
 import Button from "../../components/common/Button";
+import Input from "../../components/common/Input";
+import Textarea from "../../components/common/Textarea";
 import Badge from "../../components/common/Badge";
 import Avatar from "../../components/common/Avatar";
 import ConfirmDialog from "../../components/common/ConfirmDialog";
@@ -19,6 +21,8 @@ export default function AdminDocuments() {
   const [loading, setLoading] = useState(true);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [savingKnowledge, setSavingKnowledge] = useState(false);
+  const [knowledge, setKnowledge] = useState({ title: "", content: "", sourceUrl: "" });
 
   const load = async () => {
     setLoading(true);
@@ -53,6 +57,21 @@ export default function AdminDocuments() {
     }
   };
 
+  const createKnowledge = async (event) => {
+    event.preventDefault();
+    setSavingKnowledge(true);
+    try {
+      const document = await adminService.createKnowledge(knowledge);
+      setDocuments((current) => [document, ...current]);
+      setKnowledge({ title: "", content: "", sourceUrl: "" });
+      toast.success("Knowledge added and indexed");
+    } catch (error) {
+      toast.error(error.response?.data?.message || "Could not add knowledge");
+    } finally {
+      setSavingKnowledge(false);
+    }
+  };
+
   return (
     <div>
       <PageHeader
@@ -65,6 +84,52 @@ export default function AdminDocuments() {
           </Button>
         }
       />
+
+      <Card className="mb-5 p-4 sm:p-5">
+        <div className="mb-4">
+          <h2 className="text-sm font-semibold text-fg">Add verified university knowledge</h2>
+          <p className="mt-1 text-xs text-muted">
+            Add approved text for grounded answers. The optional HTTPS URL is shown as a citation; it is not fetched.
+          </p>
+        </div>
+        <form onSubmit={createKnowledge} className="space-y-4">
+          <Input
+            label="Source title"
+            value={knowledge.title}
+            onChange={(event) =>
+              setKnowledge((current) => ({ ...current, title: event.target.value }))
+            }
+            maxLength={200}
+            required
+          />
+          <Textarea
+            label="Verified content"
+            value={knowledge.content}
+            onChange={(event) =>
+              setKnowledge((current) => ({ ...current, content: event.target.value }))
+            }
+            rows={6}
+            maxLength={25000}
+            required
+            hint="At least 31 characters; maximum 25,000 characters."
+          />
+          <Input
+            label="Citation URL (optional)"
+            type="url"
+            value={knowledge.sourceUrl}
+            onChange={(event) =>
+              setKnowledge((current) => ({ ...current, sourceUrl: event.target.value }))
+            }
+            placeholder="https://university.example.edu/source"
+            hint="HTTPS links only. This URL is saved as a citation, never fetched."
+          />
+          <div className="flex justify-end">
+            <Button type="submit" icon={Plus} loading={savingKnowledge}>
+              Add to knowledge base
+            </Button>
+          </div>
+        </form>
+      </Card>
 
       <Card className="overflow-hidden">
         {loading ? (
