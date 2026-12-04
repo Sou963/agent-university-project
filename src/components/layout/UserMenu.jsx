@@ -27,7 +27,7 @@ export default function UserMenu() {
     setConfirmLogout(false);
     await logout();
     toast.success("Signed out successfully");
-    navigate("/login");
+    navigate("/chat");
   };
 
   return (
