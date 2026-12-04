@@ -50,7 +50,7 @@ export default function ChatWindow({ onMenu }) {
       {messages.length ? (
         <MessageList onRegenerate={regenerate} />
       ) : (
-        <WelcomeScreen onSend={(text) => handleSend(text)} />
+        <WelcomeScreen />
       )}
 
       {voiceOpen && (

@@ -125,29 +125,6 @@ export const CHART_COLORS = [
   "#22d3ee",
 ];
 
-export const WELCOME_PROMPTS = [
-  {
-    icon: "code",
-    title: "Write better code",
-    subtitle: "Debug, explain and refactor",
-  },
-  {
-    icon: "file",
-    title: "Understand documents",
-    subtitle: "Ask questions about your PDFs",
-  },
-  {
-    icon: "brain",
-    title: " brainstorm ideas",
-    subtitle: "Explore concepts and plans",
-  },
-  {
-    icon: "globe",
-    title: "Learn anything",
-    subtitle: "Break down complex topics",
-  },
-];
-
 export const FILE_ACCEPT = {
   "application/pdf": [".pdf"],
   "text/plain": [".txt", ".md"],

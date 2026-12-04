@@ -5,7 +5,12 @@ import Button from "../common/Button";
 import { MAX_FILE_SIZE } from "../../utils/constants";
 import { cn, formatBytes, uid } from "../../utils/helpers";
 
-export default function ChatInput({ onSend, isSending, onToggleVoice, voiceActive }) {
+export default function ChatInput({
+  onSend,
+  isSending,
+  onToggleVoice,
+  voiceActive,
+}) {
   const [value, setValue] = useState("");
   const [attachments, setAttachments] = useState([]);
   const textareaRef = useRef(null);
