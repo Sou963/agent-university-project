@@ -35,10 +35,12 @@ Parcel 2.14.4 is pinned in `package.json` because newer 2.16 releases emit bare 
 
 ## Configuration
 
-Copy `.env.example` to `.env`:
+To override the defaults, create a `.env` file in the project root:
 
-```bash
-cp .env.example .env
+```env
+PARCEL_API_BASE_URL=https://university-ai-costom.vercel.app/api
+PARCEL_USE_MOCK_DATA=false
+PARCEL_SOCKET_URL=https://university-ai-costom.vercel.app
 ```
 
 | Variable | Default | Purpose |
