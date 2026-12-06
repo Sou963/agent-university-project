@@ -43,9 +43,9 @@ cp .env.example .env
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `PARCEL_API_BASE_URL` | `http://localhost:5000/api` | Backend API base URL. All endpoints are built from this. |
+| `PARCEL_API_BASE_URL` | `https://university-ai-costom.vercel.app/api` | Backend API base URL. All endpoints are built from this. |
 | `PARCEL_USE_MOCK_DATA` | `false` | `true` = labelled demo data, `false` = real backend calls. |
-| `PARCEL_SOCKET_URL` | `http://localhost:5000` | Optional Socket.IO server for realtime events. |
+| `PARCEL_SOCKET_URL` | `https://university-ai-costom.vercel.app` | Optional Socket.IO server for realtime events. |
 
 Only non-secret values belong in `.env`. **Never put Groq/OpenAI keys, database credentials or passwords here.**
 

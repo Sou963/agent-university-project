@@ -2,12 +2,13 @@
 // controlled by the backend; this list is only the catalogue used by the UI.
 
 export const API_BASE_URL =
-  process.env.PARCEL_API_BASE_URL || "http://localhost:5000/api";
+  process.env.PARCEL_API_BASE_URL ||
+  "https://university-ai-costom.vercel.app/api";
 
 export const SOCKET_URL =
   process.env.PARCEL_SOCKET_URL ||
   API_BASE_URL.replace(/\/api\/?$/, "") ||
-  "http://localhost:5000";
+  "https://university-ai-costom.vercel.app";
 
 // Set PARCEL_USE_MOCK_DATA=true in .env to explore the UI with clearly labelled demo data.
 export const USE_MOCK_DATA =

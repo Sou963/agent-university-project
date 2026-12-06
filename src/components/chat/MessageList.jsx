@@ -6,7 +6,6 @@ import { useChat } from "../../hooks/useChat";
 
 export default function MessageList({ onRegenerate }) {
   const { messages, isLoadingMessages, isSending } = useChat();
-  const endRef = useRef(null);
   const containerRef = useRef(null);
   const [stickToBottom, setStickToBottom] = useState(true);
 
@@ -17,10 +16,11 @@ export default function MessageList({ onRegenerate }) {
   );
 
   useEffect(() => {
-    if (!stickToBottom) return;
-    endRef.current?.scrollIntoView({
+    const container = containerRef.current;
+    if (!stickToBottom || !container) return;
+    container.scrollTo({
+      top: container.scrollHeight,
       behavior: isSending ? "auto" : "smooth",
-      block: "end",
     });
   }, [messages.length, lastLength, stickToBottom, isSending]);
 
@@ -58,7 +58,6 @@ export default function MessageList({ onRegenerate }) {
         {isSending && !messages.some((message) => message.streaming) && (
           <TypingIndicator />
         )}
-        <div ref={endRef} className="h-1" />
       </div>
     </div>
   );
