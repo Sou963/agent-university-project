@@ -4,7 +4,7 @@ import { FileUp, Loader2, UploadCloud } from "lucide-react";
 import { toast } from "sonner";
 import { documentService } from "../../services/documentService";
 import { FILE_ACCEPT, MAX_FILE_SIZE } from "../../utils/constants";
-import { cn, formatBytes } from "../../utils/helpers";
+import { cn, formatBytes, toErrorMessage } from "../../utils/helpers";
 import Progress from "../common/Progress";
 
 export default function FileUploader({ onUploaded }) {
@@ -28,7 +28,12 @@ export default function FileUploader({ onUploaded }) {
           toast.success(`${file.name} uploaded`);
           onUploaded?.();
         } catch (error) {
-          toast.error(`Upload failed for ${file.name}`);
+          toast.error(
+            `Upload failed for ${file.name}: ${toErrorMessage(
+              error,
+              "Check your connection and try again."
+            )}`
+          );
         } finally {
           setUploading((current) => current.filter((item) => item.id !== id));
         }

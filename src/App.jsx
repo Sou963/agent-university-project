@@ -21,16 +21,9 @@ function ToasterHost() {
 }
 
 export default function App() {
-  const bootstrap = useAuthStore((state) => state.bootstrap);
   const clearSession = useAuthStore((state) => state.clearSession);
   const resetChat = useChatStore((state) => state.reset);
   const resetMemory = useMemoryStore((state) => state.reset);
-
-  React.useEffect(() => {
-    bootstrap();
-    // Runs once on application mount.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   React.useEffect(() => {
     const onUnauthorized = () => {
