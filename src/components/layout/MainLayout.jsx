@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { Outlet } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
-import MobileNavigation from "./MobileNavigation";
 
 export default function MainLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -18,7 +17,6 @@ export default function MainLayout() {
           <Outlet context={{ onMenu: openSidebar }} />
         </main>
       </div>
-      <MobileNavigation />
     </div>
   );
 }
